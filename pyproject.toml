@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slm-bitslice3d"
+version = "1.3.1"
+description = "Zero-CUDA, zero-dependency 64-threshold & 3-axis (192-volume) 3D micro-CT porosity/anisotropy analyzer (L1 + wall-safe Euclidean 2-ring Chamfer sws_579_11), auto-Tc 3D backbone exporter (.vtk/.obj), client HTML/SVG/Markdown reports, and 64-replica bit-sliced C99/OpenCL 2D-SLM lattice engine."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "OrientedCells Project" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["micro-ct", "porous-media", "tortuosity", "percolation", "opencl", "bit-slicing", "ising-3d", "vtk", "obj"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.urls]
+Homepage = "https://orientedcells.org"
+Repository = "https://github.com/oriented-cells/slm-bitslice3d"
+Issues = "https://github.com/oriented-cells/slm-bitslice3d/issues"
+
+[project.scripts]
+slm-bitslice3d = "slm_bitslice3d:main"
+
+[tool.setuptools]
+py-modules = ["slm_bitslice3d"]
+packages = ["slm_bitslice3d_kernels"]
+
+[tool.setuptools.package-dir]
+slm_bitslice3d_kernels = "."
+
+[tool.setuptools.package-data]
+slm_bitslice3d_kernels = ["slm_bitslice3d.c", "slm_bitslice3d.cl"]

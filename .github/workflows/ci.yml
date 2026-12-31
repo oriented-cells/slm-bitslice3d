@@ -1,0 +1,40 @@
+name: slm-bitslice3d CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-zero-dep:
+    name: Zero-Dep Python ${{ matrix.python-version }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install slm-bitslice3d (zero runtime dependencies)
+        run: python -m pip install --no-deps .
+
+      - name: Verify standalone CLI, package-data kernels & portable tests
+        shell: bash
+        run: |
+          slm-bitslice3d --version
+          slm-bitslice3d info --json
+          python -B -W error -c "import slm_bitslice3d as m; assert m._C_SRC.is_file() and m._CL_SRC.is_file()"
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            python -B -W error benchmark_slm_bitslice3d.py
+          else
+            python -B -W error -c "import benchmark_slm_bitslice3d as b, slm_bitslice3d as m; cpu = m.C99BitSliceBackend() if '${{ runner.os }}' == 'Linux' else None; b.test_8a_portable_io_and_tiff(cpu=cpu); b.test_8b_auto_backend_tiling_and_3d_export(cpu=cpu, gpu=None); b.test_8c_anisotropy_3axis_and_cli_smoke(cpu=cpu, gpu=None); b.test_8d_sws579_11_euclidean_chamfer(cpu=cpu)"
+          fi

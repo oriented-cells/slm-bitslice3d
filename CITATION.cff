@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use slm-bitslice3d in research or software, please cite it using the metadata below."
+type: software
+title: "slm-bitslice3d: Zero-CUDA 64-Threshold 3-Axis 3D Micro-CT Porosity/Tortuosity & Bit-Sliced Lattice Engine"
+version: "1.3.1"
+date-released: "2026-12-31"
+license: MIT
+url: "https://orientedcells.org"
+repository-code: "https://github.com/oriented-cells/slm-bitslice3d"
+authors:
+  - name: "OrientedCells Project"
+abstract: "Zero-CUDA, zero-dependency 64-threshold & 3-axis (192-volume) 3D micro-CT porosity/anisotropy analyzer (L1 + wall-safe Euclidean 2-ring Chamfer sws_579_11), auto-Tc 3D backbone exporter (.vtk/.obj), client HTML/SVG/Markdown reports, and 64-replica bit-sliced C99/OpenCL 2D-SLM lattice engine."
+keywords:
+  - micro-ct
+  - porous-media
+  - tortuosity
+  - percolation
+  - opencl
+  - bit-slicing
+  - ising-3d
+  - vtk
+  - obj
